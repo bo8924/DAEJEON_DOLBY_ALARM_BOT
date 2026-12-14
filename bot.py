@@ -130,7 +130,9 @@ async def check_new_dates(context: ContextTypes.DEFAULT_TYPE):
             logger.info(f"알림 발송: {BRANCHES.get(WATCH_BRANCH)} {label}")
 
     except Exception as e:
-        logger.error(f"체크 실패: {e}")
+    logger.exception(
+        f"체크 실패 (오류 유형: {type(e).__name__})"
+    )
 
     logger.info("자동 체크 완료")
 
